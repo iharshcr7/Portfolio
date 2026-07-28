@@ -42,14 +42,4 @@ To run this project locally, follow these steps:
 npm install
 npm run dev
 
-Build
-To create a production build:
-npm run build
-Contact
-Feel free to connect with me:
-
-GitHub: https://github.com/iharshcr7
-LinkedIn: https://www.linkedin.com/in/iharshcr7
-License
-This project is open-source and available under the MIT License.
 

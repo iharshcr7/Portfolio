@@ -43,3 +43,6 @@ npm install
 npm run dev
 
 
+<img width="1881" height="893" alt="image" src="https://github.com/user-attachments/assets/32c49222-916e-47a4-82d4-0297407cb4bf" />
+
+

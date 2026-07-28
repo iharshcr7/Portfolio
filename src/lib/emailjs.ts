@@ -12,7 +12,7 @@ export interface EmailFormData {
   message: string
 }
 
-export function sendEmail(data: EmailFormData, token?: string) {
+export function sendEmail(data: EmailFormData) {
   return emailjs.send(
     SERVICE_ID,
     TEMPLATE_ID,
@@ -21,7 +21,6 @@ export function sendEmail(data: EmailFormData, token?: string) {
       from_email: data.email,
       subject: data.subject,
       message: data.message,
-      ...(token ? { 'cf-turnstile-response': token } : {}),
     },
     PUBLIC_KEY,
   )

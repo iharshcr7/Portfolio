@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import { Send, Mail, MapPin, Phone, Loader2 } from 'lucide-react'
 import { FiGithub, FiLinkedin, FiCode } from 'react-icons/fi'
-import { Turnstile } from '@marsidev/react-turnstile'
 import toast from 'react-hot-toast'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Card } from '@/components/ui/Card'
@@ -21,15 +20,12 @@ const iconMap: Record<string, React.ComponentType<{ size?: number; className?: s
   mail: Mail,
 }
 
-const TURNSTILE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
-
 export default function Contact() {
   const [form, setForm] = useState<EmailFormData>({
     name: '', email: '', subject: '', message: '',
   })
   const [errors, setErrors] = useState<FormErrors>({})
   const [sending, setSending] = useState(false)
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const [sent, setSent] = useState(false)
 
   const updateField = (field: keyof EmailFormData, value: string) => {
@@ -49,21 +45,15 @@ export default function Contact() {
       return
     }
 
-    if (!turnstileToken && TURNSTILE_KEY) {
-      toast.error('Verification failed. Please try again.')
-      return
-    }
-
     setSending(true)
 
     try {
-      await sendEmail(form, turnstileToken ?? undefined)
+      await sendEmail(form)
       sendAutoReply(form).catch(() => {})
 
       setSent(true)
       toast.success('Message sent successfully!')
       setForm({ name: '', email: '', subject: '', message: '' })
-      setTurnstileToken(null)
       setTimeout(() => setSent(false), 3000)
     } catch {
       toast.error('Failed to send message. Please try again.')
@@ -179,18 +169,6 @@ export default function Contact() {
                       <p className="mt-1 text-xs text-red-400">{errors.message}</p>
                     )}
                   </div>
-
-                  {TURNSTILE_KEY && (
-                    <div className="fixed -left-[9999px]" aria-hidden="true">
-                      <Turnstile
-                        siteKey={TURNSTILE_KEY}
-                        options={{ theme: 'dark', appearance: 'interaction-only' }}
-                        onSuccess={setTurnstileToken}
-                        onError={() => setTurnstileToken(null)}
-                        onExpire={() => setTurnstileToken(null)}
-                      />
-                    </div>
-                  )}
 
                   <Button
                     type="submit"

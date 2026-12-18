@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDown, Download, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
@@ -14,6 +14,16 @@ import { presentProjects, requestGreeting } from '@/components/three/avatar/avat
 const HeroScene = lazy(() => import('@/components/three/HeroScene'))
 
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const avatarY = useSpring(useTransform(scrollYProgress, [0, 1], [0, 110]), {
+    stiffness: 120,
+    damping: 26,
+  })
+  const avatarScale = useTransform(scrollYProgress, [0, 1], [1, 0.92])
+  const avatarOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.45])
+
   // The avatar presents the projects once the section is actually explored.
   useEffect(() => {
     const section = document.getElementById('projects')
@@ -32,7 +42,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="hero" className="relative min-h-[100svh] flex items-center overflow-hidden pt-24 pb-16">
+    <section ref={sectionRef} id="hero" className="relative min-h-[100svh] flex items-center overflow-hidden pt-24 pb-16">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[140px]" />
         <div className="absolute bottom-1/4 -right-32 w-[420px] h-[420px] bg-secondary/10 rounded-full blur-[120px]" />
@@ -92,9 +102,14 @@ export default function Hero() {
             }}
             className="absolute inset-0 h-full w-full rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary/70"
           >
-            <Suspense fallback={<SceneFallback />}>
-              <HeroScene />
-            </Suspense>
+            <motion.div
+              style={reduced ? undefined : { y: avatarY, scale: avatarScale, opacity: avatarOpacity }}
+              className="h-full w-full"
+            >
+              <Suspense fallback={<SceneFallback />}>
+                <HeroScene />
+              </Suspense>
+            </motion.div>
           </div>
           <SpeechBubble />
           <VoiceGuide />

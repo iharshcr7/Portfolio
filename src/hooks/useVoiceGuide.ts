@@ -9,59 +9,99 @@ const SECTION_DEBOUNCE = 350
 const GESTURE_DURATION = 6500
 
 export interface VoiceGuide {
-  enabled: boolean
   muted: boolean
   speaking: boolean
   activeSection: SectionNarration | null
+  caption: SectionNarration | null
   supported: boolean
-  enable: () => void
-  disable: () => void
   toggleMute: () => void
   replay: () => void
 }
 
 /**
  * Narrates the portfolio's sections with the Web Speech API and drives the
- * avatar's gestures alongside. Speech only ever starts after `enable()` -
- * a click - so browser autoplay rules are respected.
+ * avatar's gestures alongside. Narration is attempted automatically; when the
+ * browser blocks speech before a user gesture, the pending line is spoken on
+ * the first click / tap / key press instead.
  */
 export function useVoiceGuide(): VoiceGuide {
-  const [enabled, setEnabled] = useState(false)
   const [muted, setMuted] = useState(false)
   const [speaking, setSpeaking] = useState(false)
   const [activeSection, setActiveSection] = useState<SectionNarration | null>(null)
+  const [caption, setCaption] = useState<SectionNarration | null>(null)
 
-  const enabledRef = useRef(false)
   const mutedRef = useRef(false)
+  const startedRef = useRef(false)
+  const retriedRef = useRef(false)
+  const pendingRef = useRef<string | null>(null)
   const activeRef = useRef<SectionNarration | null>(null)
   const spokenRef = useRef(new Set<string>())
+  const captionTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const supported =
-    typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    'SpeechSynthesisUtterance' in window
 
-  const stopNarration = useCallback(() => {
-    stopSpeech()
-    setSpeaking(false)
+  const scheduleCaptionClear = useCallback((delay: number) => {
+    if (captionTimer.current) clearTimeout(captionTimer.current)
+    captionTimer.current = setTimeout(() => setCaption(null), delay)
   }, [])
 
-  const speakTextWithState = useCallback((text: string) => {
-    if (document.visibilityState !== 'visible') return
-    speakText(text, {
-      onStart: () => setSpeaking(true),
-      onEnd: () => setSpeaking(false),
-    })
-  }, [])
+  const speakNow = useCallback(
+    (text: string, sectionId?: string) => {
+      pendingRef.current = text
+      speakText(text, {
+        onStart: () => {
+          startedRef.current = true
+          pendingRef.current = null
+          if (sectionId) spokenRef.current.add(sectionId)
+          setSpeaking(true)
+        },
+        onEnd: () => {
+          setSpeaking(false)
+          scheduleCaptionClear(2600)
+        },
+      })
+    },
+    [scheduleCaptionClear],
+  )
 
   const announce = useCallback(
-    (section: SectionNarration, config: { gesture: boolean; speak: boolean }) => {
-      if (config.gesture) forceGesture(section.gesture, GESTURE_DURATION)
-      if (config.speak && !spokenRef.current.has(section.id)) {
-        spokenRef.current.add(section.id)
-        speakTextWithState(section.text)
-      }
+    (section: SectionNarration) => {
+      setCaption(section)
+      scheduleCaptionClear(8000)
+      forceGesture(section.gesture, GESTURE_DURATION)
+      if (mutedRef.current || spokenRef.current.has(section.id)) return
+      // Keep the first blocked line (usually the welcome) until speech unlocks.
+      if (!startedRef.current && pendingRef.current) return
+      speakNow(section.text, section.id)
     },
-    [speakTextWithState],
+    [scheduleCaptionClear, speakNow],
   )
+
+  // Unlock speech on the first natural interaction if autoplay was blocked.
+  useEffect(() => {
+    if (!supported) return
+    const unlock = () => {
+      if (retriedRef.current) return
+      retriedRef.current = true
+      if (mutedRef.current) return
+      const synth = window.speechSynthesis
+      if (synth?.speaking) return
+      const text = pendingRef.current ?? activeRef.current?.text
+      if (text) speakNow(text, activeRef.current?.id)
+    }
+    const options: AddEventListenerOptions = { capture: true }
+    window.addEventListener('pointerdown', unlock, options)
+    window.addEventListener('keydown', unlock, options)
+    window.addEventListener('touchstart', unlock, options)
+    return () => {
+      window.removeEventListener('pointerdown', unlock, options)
+      window.removeEventListener('keydown', unlock, options)
+      window.removeEventListener('touchstart', unlock, options)
+    }
+  }, [speakNow, supported])
 
   // Active section detection: the section crossing the viewport's middle band
   // wins; rapid scrolling settles before anything is spoken.
@@ -81,10 +121,7 @@ export function useVoiceGuide(): VoiceGuide {
       if (activeRef.current?.id === section?.id) return
       activeRef.current = section
       setActiveSection(section)
-      if (!section) return
-      if (enabledRef.current) {
-        announce(section, { gesture: true, speak: !mutedRef.current })
-      }
+      if (section) announce(section)
     }
 
     const observer = new IntersectionObserver(
@@ -101,7 +138,10 @@ export function useVoiceGuide(): VoiceGuide {
     elements.forEach((element) => observer.observe(element))
 
     const onVisibility = () => {
-      if (document.visibilityState !== 'visible') stopNarration()
+      if (document.visibilityState !== 'visible') {
+        stopSpeech()
+        setSpeaking(false)
+      }
     }
     document.addEventListener('visibilitychange', onVisibility)
 
@@ -110,45 +150,35 @@ export function useVoiceGuide(): VoiceGuide {
       if (timer) clearTimeout(timer)
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [announce, stopNarration])
-
-  useEffect(() => {
-    return () => stopNarration()
-  }, [stopNarration])
-
-  const enable = useCallback(() => {
-    enabledRef.current = true
-    setEnabled(true)
-    if (activeRef.current) {
-      announce(activeRef.current, { gesture: true, speak: !mutedRef.current })
-    }
   }, [announce])
 
-  const disable = useCallback(() => {
-    enabledRef.current = false
-    setEnabled(false)
-    stopNarration()
-  }, [stopNarration])
+  useEffect(() => {
+    return () => {
+      stopSpeech()
+      if (captionTimer.current) clearTimeout(captionTimer.current)
+    }
+  }, [])
 
   const toggleMute = useCallback(() => {
     mutedRef.current = !mutedRef.current
     setMuted(mutedRef.current)
-    if (mutedRef.current) stopNarration()
-  }, [stopNarration])
+    if (mutedRef.current) {
+      stopSpeech()
+      setSpeaking(false)
+    }
+  }, [])
 
   const replay = useCallback(() => {
     if (!activeRef.current) return
-    speakTextWithState(activeRef.current.text)
-  }, [speakTextWithState])
+    speakNow(activeRef.current.text)
+  }, [speakNow])
 
   return {
-    enabled,
     muted,
     speaking,
     activeSection,
+    caption,
     supported,
-    enable,
-    disable,
     toggleMute,
     replay,
   }

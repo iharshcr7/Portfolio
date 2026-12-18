@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -9,6 +10,11 @@ import { staggerContainer, staggerItem } from '@/animations/variants'
 import { GraduationCap } from 'lucide-react'
 
 export default function Experience() {
+  const timelineRef = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start 0.75', 'end 0.55'] })
+  const lineScale = useSpring(scrollYProgress, { stiffness: 100, damping: 26, mass: 0.5 })
+
   return (
     <section id="experience" className="relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -23,8 +29,12 @@ export default function Experience() {
           />
         </ScrollReveal>
 
-        <div className="relative max-w-4xl mx-auto">
+        <div ref={timelineRef} className="relative max-w-4xl mx-auto">
           <div className="absolute left-[31px] top-0 bottom-0 w-px bg-border hidden md:block" />
+          <motion.div
+            style={reduced ? undefined : { scaleY: lineScale, transformOrigin: 'top' }}
+            className="absolute left-[31px] top-0 bottom-0 w-px bg-gradient-to-b from-primary via-secondary to-primary hidden md:block"
+          />
 
           <motion.div
             className="space-y-8"

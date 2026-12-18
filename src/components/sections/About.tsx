@@ -9,7 +9,8 @@ import { certifications } from '@/data/certifications'
 import { interests } from '@/data/interests'
 import { achievements } from '@/data/achievements'
 import { coCurricular, extraCurricular } from '@/data/activities'
-import { ScrollReveal, StaggerReveal } from '@/animations/scrollReveal'
+import { StaggerReveal } from '@/animations/scrollReveal'
+import { MaskReveal, Parallax } from '@/animations/motion'
 import { staggerItem } from '@/animations/variants'
 import { GraduationCap, Award, FolderGit2, BadgeCheck, MapPin } from 'lucide-react'
 
@@ -28,31 +29,26 @@ export default function About() {
       </div>
 
       <div className="container-max section-padding">
-        <ScrollReveal>
+        <MaskReveal>
           <SectionHeading
             title="About Me"
             subtitle="Who I am, what I enjoy, and what I have done outside the classroom."
           />
-        </ScrollReveal>
+        </MaskReveal>
 
         <div className="grid lg:grid-cols-5 gap-10 items-center">
-          <motion.div
-            className="lg:col-span-2"
-            variants={staggerItem}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-          >
+          <Parallax speed={26} className="lg:col-span-2">
+            <motion.div
+              variants={staggerItem}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+            >
             <Card className="p-8 flex flex-col items-center text-center">
               <div className="relative w-32 h-32 rounded-full bg-gradient-to-br from-primary/40 to-secondary/40 p-[3px] mb-6">
                 <div className="absolute inset-[3px] rounded-full bg-surface flex items-center justify-center text-3xl font-heading font-bold gradient-text">
                   HC
                 </div>
-                <img
-                  src={siteConfig.profileImage}
-                  alt={personalInfo.name}
-                  className="relative w-full h-full object-cover rounded-full text-transparent"
-                />
               </div>
               <h3 className="text-xl font-heading font-semibold mb-1">{personalInfo.name}</h3>
               <p className="text-sm text-primary mb-3">{personalInfo.title}</p>
@@ -62,6 +58,7 @@ export default function About() {
               </p>
             </Card>
           </motion.div>
+          </Parallax>
 
           <motion.div
             className="lg:col-span-3 space-y-6"

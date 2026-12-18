@@ -7,7 +7,8 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { socialLinks, contactInfo } from '@/data/contact'
-import { ScrollReveal, StaggerReveal } from '@/animations/scrollReveal'
+import { StaggerReveal } from '@/animations/scrollReveal'
+import { MaskReveal } from '@/animations/motion'
 import { staggerItem } from '@/animations/variants'
 import { sendEmail, sendAutoReply, type EmailFormData } from '@/lib/emailjs'
 import { validateField, validateForm, type FormErrors } from '@/lib/validators'
@@ -68,12 +69,12 @@ export default function Contact() {
       </div>
 
       <div className="container-max section-padding">
-        <ScrollReveal>
+        <MaskReveal>
           <SectionHeading
             title="Get in Touch"
             subtitle="Have a project in mind? Let's build something great together."
           />
-        </ScrollReveal>
+        </MaskReveal>
 
         <div className="max-w-5xl mx-auto grid lg:grid-cols-5 gap-8">
           <StaggerReveal className="lg:col-span-3">

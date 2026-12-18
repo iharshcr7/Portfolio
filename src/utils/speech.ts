@@ -86,6 +86,8 @@ export function speakText(text: string, handlers: SpeechHandlers = {}): boolean 
   whenVoicesReady(() => {
     if (token !== generation) return // superseded while waiting for voices
     if (synth.speaking || synth.pending) synth.cancel()
+    // Chrome can leave the queue paused after a cancel, which swallows the next line
+    if (synth.paused) synth.resume()
     const utterance = new SpeechSynthesisUtterance(text)
     const voice = getSelectedVoice()
     if (voice) {
@@ -107,4 +109,21 @@ export function speakText(text: string, handlers: SpeechHandlers = {}): boolean 
 export function stopSpeech() {
   generation += 1
   getSynth()?.cancel()
+}
+
+/**
+ * Resolve the voice list as early as possible so the first narration starts
+ * without waiting for `voiceschanged`.
+ */
+export function warmUpSpeech() {
+  const synth = getSynth()
+  if (!synth) return
+  getSelectedVoice()
+  if (!synth.getVoices().length) {
+    const handler = () => {
+      synth.removeEventListener('voiceschanged', handler)
+      getSelectedVoice()
+    }
+    synth.addEventListener('voiceschanged', handler)
+  }
 }

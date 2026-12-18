@@ -50,7 +50,7 @@ export function SpeechBubble() {
     <div
       className={
         anchored
-          ? 'fixed bottom-5 left-4 z-40 w-[min(78vw,270px)] pointer-events-none'
+          ? 'fixed bottom-5 right-4 z-40 w-[min(78vw,270px)] pointer-events-none'
           : 'absolute right-2 top-3 z-20 w-[min(72vw,250px)] sm:right-4 sm:top-4 pointer-events-none'
       }
     >

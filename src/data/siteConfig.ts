@@ -1,5 +1,3 @@
-import profileImage from '@/assets/profile/profile.jpg'
-
 export const siteConfig = {
   name: 'Harsh Kalpesh Chauhan',
   title: 'Computer Science & Engineering Student',
@@ -9,5 +7,4 @@ export const siteConfig = {
   ogImage: '/og-image.png',
   author: 'Harsh Kalpesh Chauhan',
   resumePath: '/resume/Harsh_Chauhan_Resume.pdf',
-  profileImage,
 }

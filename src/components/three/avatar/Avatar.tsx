@@ -30,6 +30,10 @@ const configureLoader = (loader: GLTFLoader) => {
   loader.setMeshoptDecoder(MeshoptDecoder)
 }
 
+// Start the avatar download as soon as this chunk is evaluated, so the hero
+// never shows a placeholder longer than necessary.
+useLoader.preload(GLTFLoader, MODEL_URL, configureLoader)
+
 /**
  * Bind-pose quaternions captured once per loaded scene, so re-mounts
  * (HMR, route changes) re-pose from the rest pose instead of compounding.
@@ -69,18 +73,22 @@ export function Avatar() {
   const root = useRef<THREE.Group>(null)
   const [hovered, setHovered] = useState(false)
 
-  const { scene, bones, height, minY } = useMemo(() => {
+  const { scene, bones, height, minY, materials } = useMemo(() => {
     const scene = gltf.scene
     const bones: BoneMap = {}
+    const materials = new Set<THREE.MeshStandardMaterial>()
     scene.traverse((child) => {
       if ((child as THREE.Bone).isBone) bones[child.name] = child as THREE.Bone
       if ((child as THREE.Mesh).isMesh) {
         child.frustumCulled = false
         const material = (child as THREE.Mesh).material as THREE.MeshStandardMaterial
-        if (material?.color) material.color.set('#ffffff').multiply(new THREE.Color(MATERIAL_TINT))
+        if (material?.color) {
+          material.color.set('#ffffff').multiply(new THREE.Color(MATERIAL_TINT))
+          materials.add(material)
+        }
       }
     })
-    return { scene, bones, ...measureScene(scene) }
+    return { scene, bones, materials, ...measureScene(scene) }
   }, [gltf])
 
   const scale = TARGET_HEIGHT / height
@@ -103,6 +111,26 @@ export function Avatar() {
     rest.forEach((quaternion, bone) => bone.quaternion.copy(quaternion))
     bones.Hips?.rotateZ(0.02)
   }, [bones, rest, scene])
+
+  // The avatar fades and grows into place instead of popping in.
+  const intro = useRef(0)
+  const introDone = useRef(false)
+  const hoverScale = useRef(1)
+
+  useLayoutEffect(() => {
+    materials.forEach((material) => {
+      material.transparent = true
+      material.opacity = 0
+    })
+    intro.current = 0
+    introDone.current = false
+    return () => {
+      materials.forEach((material) => {
+        material.transparent = false
+        material.opacity = 1
+      })
+    }
+  }, [materials])
 
   // Integration hook for the rest of the site (and manual testing):
   // window.dispatchEvent(new CustomEvent('avatar:gesture', { detail: 'presenting' }))
@@ -205,9 +233,22 @@ export function Avatar() {
 
     if (root.current) {
       if (!reduced) root.current.position.y = Math.sin(t * 1.5) * 0.004
-      const hoverScale = hovered ? 1.015 : 1
-      const next = THREE.MathUtils.damp(root.current.scale.x, hoverScale, 8, delta)
-      root.current.scale.setScalar(next)
+      const progress = THREE.MathUtils.damp(intro.current, 1, 4.5, delta)
+      intro.current = progress
+      if (!introDone.current) {
+        materials.forEach((material) => {
+          material.opacity = Math.min(1, progress * 1.4)
+        })
+        if (progress > 0.98) {
+          introDone.current = true
+          materials.forEach((material) => {
+            material.transparent = false
+            material.opacity = 1
+          })
+        }
+      }
+      hoverScale.current = THREE.MathUtils.damp(hoverScale.current, hovered ? 1.015 : 1, 8, delta)
+      root.current.scale.setScalar(hoverScale.current * (0.94 + 0.06 * progress))
     }
   })
 

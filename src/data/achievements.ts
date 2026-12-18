@@ -5,18 +5,6 @@ export interface Achievement {
   icon: string
 }
 
-export interface Stat {
-  label: string
-  value: string
-}
-
-export const stats: Stat[] = [
-  { label: 'Projects Built', value: '7+' },
-  { label: 'Technologies', value: '30+' },
-  { label: 'Hackathons', value: '5+' },
-  { label: 'Certifications', value: '2' },
-]
-
 export const achievements: Achievement[] = [
   {
     id: 'nasdaq-project',
@@ -51,7 +39,7 @@ export const achievements: Achievement[] = [
   {
     id: 'aws-certified',
     title: 'AWS Certifications',
-    description: 'Completed AWS Academy Graduate programs in Machine Learning and Data Engineering with 90% aggregate.',
+    description: 'Earned AWS Certified Machine Learning Engineer - Associate and AWS Certified Data Engineer - Associate.',
     icon: 'award',
   },
 ]

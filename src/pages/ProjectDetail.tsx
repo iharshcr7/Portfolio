@@ -86,10 +86,20 @@ export default function ProjectDetail() {
         </div>
       </motion.div>
 
-      <motion.div variants={staggerItem} className="aspect-video rounded-2xl bg-gradient-to-br from-surface-hover to-surface flex items-center justify-center mb-16">
+      <motion.div variants={staggerItem} className="aspect-video rounded-2xl overflow-hidden relative bg-gradient-to-br from-surface-hover to-surface flex items-center justify-center mb-16">
         <span className="text-6xl font-heading font-bold text-primary/30">
           {project.title.charAt(0)}
         </span>
+        {project.image && (
+          <>
+            <img
+              src={project.image}
+              alt={`${project.title} cover`}
+              className="absolute inset-0 w-full h-full object-cover text-transparent"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
+          </>
+        )}
       </motion.div>
 
       <div className="grid lg:grid-cols-2 gap-8 mb-16">

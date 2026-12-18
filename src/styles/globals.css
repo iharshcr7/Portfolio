@@ -7,6 +7,10 @@
     @apply border-border;
   }
 
+  html {
+    @apply bg-background;
+  }
+
   body {
     @apply bg-background text-foreground font-body antialiased;
   }
@@ -18,7 +22,7 @@
 
 @layer components {
   .glass {
-    @apply bg-surface/80 backdrop-blur-xl border border-border/50;
+    @apply bg-surface/80 backdrop-blur-xl border border-border/60;
   }
 
   .glass-hover {
@@ -26,7 +30,7 @@
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary to-secondary;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-sky;
   }
 
   .gradient-border {
@@ -35,7 +39,7 @@
 
   .gradient-border::before {
     content: '';
-    @apply absolute inset-0 rounded-[inherit] p-[1px] bg-gradient-to-r from-primary via-primary/50 to-secondary/30;
+    @apply absolute inset-0 rounded-[inherit] p-[1px] bg-gradient-to-r from-primary via-secondary/60 to-sky/30;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;

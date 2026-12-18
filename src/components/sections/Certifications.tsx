@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Award } from 'lucide-react'
+import { Award, Clock } from 'lucide-react'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -9,7 +9,7 @@ import { staggerItem } from '@/animations/variants'
 
 export default function Certifications() {
   return (
-    <section className="relative overflow-hidden">
+    <section id="certifications" className="relative overflow-hidden">
       <div className="container-max section-padding">
         <ScrollReveal>
           <SectionHeading
@@ -19,33 +19,37 @@ export default function Certifications() {
         </ScrollReveal>
 
         <StaggerReveal>
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {certifications.map((cert) => (
               <motion.div key={cert.id} variants={staggerItem}>
-                <Card className="p-6 h-full glow group">
+                <Card className="p-6 h-full glow group flex flex-col">
                   <div className="flex items-start gap-4 mb-4">
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                       <Award size={22} className="text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-heading font-semibold">{cert.title}</h3>
+                      <h3 className="text-lg font-heading font-semibold leading-snug">{cert.title}</h3>
                       <p className="text-sm text-primary">{cert.provider}</p>
                     </div>
                   </div>
 
-                  <p className="text-sm text-muted leading-relaxed mb-3">
-                    {cert.description}
-                  </p>
-
-                  <div className="mb-4">
-                    <span className="text-xs text-muted font-mono">Aggregate: {cert.aggregate}</span>
-                    <span className="text-xs text-muted font-mono ml-4">{cert.hours} hours</span>
+                  <div className="flex flex-wrap items-center gap-3 mb-4">
+                    <Badge variant="success">Score: {cert.aggregate}</Badge>
+                    {cert.hours && (
+                      <span className="inline-flex items-center gap-1.5 text-xs text-muted">
+                        <Clock size={13} />
+                        {cert.hours} hours
+                      </span>
+                    )}
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
-                    {cert.skills.map((skill) => (
+                  <p className="text-sm text-muted leading-relaxed mb-4 line-clamp-4">{cert.description}</p>
+
+                  <div className="flex flex-wrap gap-1.5 mt-auto">
+                    {cert.skills.slice(0, 5).map((skill) => (
                       <Badge key={skill}>{skill}</Badge>
                     ))}
+                    {cert.skills.length > 5 && <Badge>+{cert.skills.length - 5}</Badge>}
                   </div>
                 </Card>
               </motion.div>

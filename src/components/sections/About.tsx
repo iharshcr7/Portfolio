@@ -1,125 +1,149 @@
 import { motion } from 'framer-motion'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Card } from '@/components/ui/Card'
+import { Badge } from '@/components/ui/Badge'
 import { personalInfo } from '@/data/personal'
-import { fadeInUp, staggerContainer, staggerItem } from '@/animations/variants'
-import { ScrollReveal } from '@/animations/scrollReveal'
-import { GraduationCap, Award, BookOpen, Target } from 'lucide-react'
+import { siteConfig } from '@/data/siteConfig'
+import { projects } from '@/data/projects'
+import { certifications } from '@/data/certifications'
+import { interests } from '@/data/interests'
+import { achievements } from '@/data/achievements'
+import { coCurricular, extraCurricular } from '@/data/activities'
+import { ScrollReveal, StaggerReveal } from '@/animations/scrollReveal'
+import { staggerItem } from '@/animations/variants'
+import { GraduationCap, Award, FolderGit2, BadgeCheck, MapPin } from 'lucide-react'
 
-const factIcons = [GraduationCap, Award, BookOpen, Target]
+const facts = [
+  { label: 'University', value: 'Navrachana University', icon: GraduationCap },
+  { label: 'CGPA', value: '7.46 / 10', icon: Award },
+  { label: 'Projects', value: String(projects.length), icon: FolderGit2 },
+  { label: 'Certifications', value: String(certifications.length), icon: BadgeCheck },
+]
 
 export default function About() {
   return (
     <section id="about" className="relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/3 rounded-full blur-[150px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[150px]" />
       </div>
 
       <div className="container-max section-padding">
         <ScrollReveal>
           <SectionHeading
             title="About Me"
-            subtitle="A brief introduction about who I am and what I do."
+            subtitle="Who I am, what I enjoy, and what I have done outside the classroom."
           />
         </ScrollReveal>
 
-        <div className="grid lg:grid-cols-5 gap-12 items-center">
+        <div className="grid lg:grid-cols-5 gap-10 items-center">
           <motion.div
-            className="lg:col-span-3 space-y-6"
-            variants={staggerContainer}
+            className="lg:col-span-2"
+            variants={staggerItem}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
-            <motion.p
-              variants={staggerItem}
-              className="text-lg text-muted leading-relaxed"
-            >
-              {personalInfo.careerObjective}
-            </motion.p>
-
-            <motion.div
-              variants={staggerItem}
-              className="grid grid-cols-2 gap-4 pt-4"
-            >
-              {personalInfo.quickFacts.map((fact, i) => {
-                const Icon = factIcons[i]
-                return (
-                  <div key={fact.label} className="flex items-center gap-3 p-4 rounded-xl bg-surface/50 border border-border/50">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                      <Icon size={18} className="text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted">{fact.label}</p>
-                      <p className="font-semibold text-foreground">{fact.value}</p>
-                    </div>
-                  </div>
-                )
-              })}
-            </motion.div>
+            <Card className="p-8 flex flex-col items-center text-center">
+              <div className="relative w-32 h-32 rounded-full bg-gradient-to-br from-primary/40 to-secondary/40 p-[3px] mb-6">
+                <div className="absolute inset-[3px] rounded-full bg-surface flex items-center justify-center text-3xl font-heading font-bold gradient-text">
+                  HC
+                </div>
+                <img
+                  src={siteConfig.profileImage}
+                  alt={personalInfo.name}
+                  className="relative w-full h-full object-cover rounded-full text-transparent"
+                />
+              </div>
+              <h3 className="text-xl font-heading font-semibold mb-1">{personalInfo.name}</h3>
+              <p className="text-sm text-primary mb-3">{personalInfo.title}</p>
+              <p className="inline-flex items-center gap-2 text-sm text-muted">
+                <MapPin size={14} className="text-secondary" />
+                {personalInfo.location}
+              </p>
+            </Card>
           </motion.div>
 
           <motion.div
-            className="lg:col-span-2"
-            variants={fadeInUp}
+            className="lg:col-span-3 space-y-6"
+            variants={staggerItem}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
-            <Card className="aspect-[4/5] flex items-center justify-center">
-              <div className="text-center p-8">
-                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 mx-auto mb-6 flex items-center justify-center">
-                  <img
-                    src="//assets/profile/profile.jpg"
-                    alt={personalInfo.name}
-                    className="w-full h-full object-cover rounded-full"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).style.display = 'none'
-                    }}
-                  />
+            <p className="text-lg text-muted leading-relaxed">{personalInfo.bio}</p>
+
+            <div className="grid grid-cols-2 gap-4">
+              {facts.map((fact) => (
+                <div key={fact.label} className="flex items-center gap-3 p-4 rounded-xl bg-surface/50 border border-border/60">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                    <fact.icon size={18} className="text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted">{fact.label}</p>
+                    <p className="font-semibold text-foreground">{fact.value}</p>
+                  </div>
                 </div>
-                <h3 className="text-xl font-heading font-semibold mb-2">{personalInfo.name}</h3>
-                <p className="text-muted text-sm leading-relaxed">
-                  B.Tech CSE | CGPA: 7.46/10<br />
-                  Navrachana University (2023-2027)
-                </p>
-              </div>
-            </Card>
+              ))}
+            </div>
           </motion.div>
         </div>
 
-        <motion.div
-          className="mt-20"
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-        >
-          <h3 className="text-2xl font-heading font-bold mb-10 text-center">Education</h3>
-          <div className="relative max-w-3xl mx-auto">
-            <div className="absolute left-[19px] top-0 bottom-0 w-px bg-border" />
-            <div className="space-y-12">
-              {personalInfo.education.map((item, i) => (
-                <motion.div
-                  key={item.degree}
-                  className="relative pl-14"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15, duration: 0.5 }}
-                >
-                  <div className="absolute left-0 top-1 w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center">
-                    <div className="w-2.5 h-2.5 rounded-full bg-primary" />
-                  </div>
-                  <span className="text-xs text-primary font-mono font-medium">{item.period}</span>
-                  <h4 className="text-lg font-heading font-semibold mt-1">{item.degree}</h4>
-                  <p className="text-sm text-muted">{item.institution}</p>
-                  <p className="text-sm text-muted/70 mt-1">{item.score}</p>
-                </motion.div>
-              ))}
-            </div>
+        <StaggerReveal>
+          <div className="grid md:grid-cols-2 gap-6 mt-16">
+            <motion.div variants={staggerItem}>
+              <Card className="p-6 h-full">
+                <h3 className="text-lg font-heading font-semibold mb-4">Interests</h3>
+                <div className="flex flex-wrap gap-2">
+                  {interests.map((interest) => (
+                    <Badge key={interest.title} variant="primary">{interest.title}</Badge>
+                  ))}
+                </div>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={staggerItem}>
+              <Card className="p-6 h-full">
+                <h3 className="text-lg font-heading font-semibold mb-4">Achievements</h3>
+                <ul className="space-y-2">
+                  {achievements.map((a) => (
+                    <li key={a.id} className="flex items-start gap-3 text-sm text-muted">
+                      <span className="w-1.5 h-1.5 rounded-full bg-secondary mt-2 shrink-0" />
+                      <span><span className="text-foreground font-medium">{a.title}</span> - {a.description}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={staggerItem}>
+              <Card className="p-6 h-full">
+                <h3 className="text-lg font-heading font-semibold mb-4">Co-Curricular</h3>
+                <ul className="space-y-2">
+                  {coCurricular.map((a) => (
+                    <li key={a.title} className="flex items-start gap-3 text-sm text-muted">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
+                      <span><span className="text-foreground font-medium">{a.title}</span> - {a.description}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={staggerItem}>
+              <Card className="p-6 h-full">
+                <h3 className="text-lg font-heading font-semibold mb-4">Extra-Curricular</h3>
+                <ul className="space-y-2">
+                  {extraCurricular.map((a) => (
+                    <li key={a.title} className="flex items-start gap-3 text-sm text-muted">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                      <span><span className="text-foreground font-medium">{a.title}</span> - {a.description}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </motion.div>
           </div>
-        </motion.div>
+        </StaggerReveal>
       </div>
     </section>
   )

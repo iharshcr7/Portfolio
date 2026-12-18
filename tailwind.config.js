@@ -8,17 +8,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#09090B',
-        surface: '#18181B',
-        'surface-hover': '#27272A',
-        primary: '#3B82F6',
-        secondary: '#06B6D4',
-        foreground: '#FAFAFA',
-        muted: '#A1A1AA',
-        border: '#27272A',
-        success: '#22C55E',
-        warning: '#F59E0B',
-        danger: '#EF4444',
+        background: '#0B0918',
+        surface: '#17142B',
+        'surface-hover': '#221D3D',
+        primary: '#A78BFA',
+        secondary: '#F9A8D4',
+        accent: '#6EE7B7',
+        sky: '#67E8F9',
+        foreground: '#F4F1FF',
+        muted: '#9C96B8',
+        border: '#2B2547',
+        success: '#6EE7B7',
+        warning: '#FBBF24',
+        danger: '#FB7185',
       },
       fontFamily: {
         heading: ['Space Grotesk', 'sans-serif'],
@@ -27,6 +29,7 @@ export default {
       borderRadius: {
         '2xl': '1rem',
         '3xl': '1.5rem',
+        '4xl': '2rem',
       },
       animation: {
         'glow': 'glow 2s ease-in-out infinite alternate',

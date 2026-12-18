@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { siteConfig } from '@/data/siteConfig'
 
 interface SEOProps {
   title?: string
@@ -8,34 +9,26 @@ interface SEOProps {
 
 export default function SEO({ title, description, path }: SEOProps) {
   useEffect(() => {
-    const defaults = {
-      title: 'Portfolio | Full-Stack Developer',
-      description: 'Full-Stack Developer & Software Engineer specializing in modern web applications.',
-      url: 'https://portfolio.dev',
-    }
-
-    document.title = title
-      ? `${title} | Portfolio`
-      : defaults.title
+    document.title = title ? `${title} | ${siteConfig.shortName}` : `${siteConfig.shortName} | Portfolio`
 
     const metaDesc = document.querySelector('meta[name="description"]')
     if (metaDesc) {
-      metaDesc.setAttribute('content', description || defaults.description)
+      metaDesc.setAttribute('content', description || siteConfig.description)
     }
 
     const ogTitle = document.querySelector('meta[property="og:title"]')
     if (ogTitle) {
-      ogTitle.setAttribute('content', title || defaults.title)
+      ogTitle.setAttribute('content', title ? `${title} | ${siteConfig.shortName}` : `${siteConfig.shortName} | Portfolio`)
     }
 
     const ogDesc = document.querySelector('meta[property="og:description"]')
     if (ogDesc) {
-      ogDesc.setAttribute('content', description || defaults.description)
+      ogDesc.setAttribute('content', description || siteConfig.description)
     }
 
     const ogUrl = document.querySelector('meta[property="og:url"]')
     if (ogUrl) {
-      ogUrl.setAttribute('content', path ? `${defaults.url}${path}` : defaults.url)
+      ogUrl.setAttribute('content', path ? `${siteConfig.url}${path}` : siteConfig.url)
     }
   }, [title, description, path])
 

@@ -1,7 +1,7 @@
 import { Mail } from 'lucide-react'
 import { FiGithub, FiLinkedin, FiCode } from 'react-icons/fi'
 import { personalInfo } from '@/data/personal'
-import { socialLinks } from '@/data/socials'
+import { socialLinks } from '@/data/contact'
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   github: FiGithub,

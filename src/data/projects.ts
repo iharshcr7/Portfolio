@@ -1,3 +1,11 @@
+import nasdaqCover from '@/assets/projects/nasdaq-ai/cover.png'
+import mockmateCover from '@/assets/projects/mockmate/cover.png'
+import smartDropboxCover from '@/assets/projects/smart-dropbox/cover.png'
+import trafficCover from '@/assets/projects/traffic-management/cover.png'
+import fluxfaceCover from '@/assets/projects/fluxface/cover.png'
+import fileConverterCover from '@/assets/projects/file-converter/cover.png'
+import hostelCover from '@/assets/projects/hostel-management/cover.png'
+
 export interface Project {
   id: string
   title: string
@@ -22,11 +30,40 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'digital-saathi',
+    title: 'Digital Saathi',
+    description: 'A multilingual digital literacy and cyber safety platform for children, women and elderly people.',
+    longDescription: 'Digital Saathi is a multilingual digital literacy and cyber safety platform designed for children, women, and elderly people. It provides interactive learning, digital banking education, cyber fraud awareness, phishing detection, AI-based assistance, and accessibility features to help users develop digital skills and stay safe online.',
+    image: '',
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'RAG', 'Web Development'],
+    github: '',
+    live: 'https://digitalshaathi.com/',
+    featured: true,
+    category: 'Full Stack',
+    duration: '07-17 Dec 2026',
+    teamSize: 4,
+    mentor: 'Ms. Shraddha Doshi',
+    problem: 'TODO',
+    solution: 'A multilingual digital literacy and cyber safety platform for children, women and elderly people, with interactive learning, digital banking education, fraud awareness, phishing detection, AI assistance and accessibility features.',
+    architecture: 'TODO',
+    features: [
+      'Interactive learning',
+      'Digital banking education',
+      'Fraud awareness',
+      'Phishing detection',
+      'AI assistance',
+      'Accessibility features',
+      'Multilingual support',
+    ],
+    challenges: ['TODO'],
+    learnings: ['TODO'],
+  },
+  {
     id: 'nasdaq-ai-stock-predictor',
     title: 'NASDAQ AI Stock Predictor',
     description: 'AI-powered stock market prediction system using Random Forest and LSTM models with real-time data integration.',
     longDescription: 'Developed an AI-powered stock market prediction system using Python that predicts stock price movement (UP/DOWN) using historical and live market data. The application integrates Random Forest and LSTM models with technical indicators such as RSI, MACD, Moving Averages, and volatility.',
-    image: '',
+    image: nasdaqCover,
     technologies: ['Python', 'Machine Learning', 'Deep Learning', 'Random Forest', 'LSTM', 'MongoDB', 'Data Analysis', 'Apache Spark'],
     github: 'https://github.com/iharshcr7/NASDAQ---AI-Stock-Predictor.git',
     live: '',
@@ -63,7 +100,7 @@ export const projects: Project[] = [
     title: 'MockMate - AI Interview Platform',
     description: 'AI-powered interview practice platform with face authentication, speech recognition, and intelligent evaluation.',
     longDescription: 'MockMate is an AI-powered interview practice platform built using Flask that helps users prepare for technical interviews through an interactive web application. The platform supports user authentication with face registration and verification, mock interview sessions, speech-based answering, and AI-powered evaluation.',
-    image: '',
+    image: mockmateCover,
     technologies: ['Python', 'Machine Learning', 'AI', 'Computer Vision', 'Deep Learning', 'YOLO', 'NLP', 'Whisper', 'DeepFace', 'FER', 'Flask', 'MySQL'],
     github: 'https://github.com/iharshcr7/Mockmate---An-AI-interview-practice-platform.git',
     live: '',
@@ -100,7 +137,7 @@ export const projects: Project[] = [
     title: 'Smart Dropbox - Vision Based Smart Retail Cart',
     description: 'AI-powered retail automation system with real-time product detection and smart checkout using YOLOv8.',
     longDescription: 'Smart Dropbox is an AI-powered retail automation and smart checkout system developed using Python, Flask, and YOLOv8. The application enables real-time product detection through laptop webcams and mobile phone cameras for a seamless self-checkout experience.',
-    image: '',
+    image: smartDropboxCover,
     technologies: ['Object Detection', 'Computer Vision', 'Deep Learning', 'YOLO', 'OpenCV', 'Image Processing', 'Flask', 'Python', 'SQLite'],
     github: 'https://github.com/iharshcr7/Smart-Dropbox--Vision-Based-Smart-Retail-Cart-Dropbox-Kiosk.git',
     live: '',
@@ -137,7 +174,7 @@ export const projects: Project[] = [
     title: 'Smart Traffic Management System',
     description: 'IoT-based intelligent traffic control system with real-time vehicle detection and dynamic signal optimization.',
     longDescription: 'IoT Smart Traffic Management System is an intelligent traffic control solution that optimizes traffic flow using IoT devices, real-time vehicle detection, and dynamic traffic signal control.',
-    image: '',
+    image: trafficCover,
     technologies: ['IoT', 'Arduino UNO', 'Raspberry Pi', 'Firebase', 'Sensor Integration', 'Serial Communication', 'Data Visualization', 'React.js', 'Python'],
     github: 'https://github.com/iharshcr7/IOT-Smart-Traffic-Management-System.git',
     live: '',
@@ -174,7 +211,7 @@ export const projects: Project[] = [
     title: 'FluxFace - Emotion Detector Game',
     description: 'AI-powered Android game combining facial emotion recognition with interactive gameplay using CNN.',
     longDescription: 'FluxFace is an AI-powered Android application that combines facial emotion recognition with interactive gaming to create an engaging user experience. The application uses a CNN-based deep learning model to detect facial expressions in real time.',
-    image: '',
+    image: fluxfaceCover,
     technologies: ['Android Development', 'Java', 'Machine Learning', 'Computer Vision', 'CNN', 'Image Processing', 'TensorFlow', 'Keras', 'OpenCV', 'CameraX'],
     github: 'https://github.com/iharshcr7/FluxFace-A-emotion-detector-game-.git',
     live: '',
@@ -210,7 +247,7 @@ export const projects: Project[] = [
     title: 'File Conversion App',
     description: 'Android application for document conversion between JPG, PNG, PDF, and DOC formats with advanced PDF operations.',
     longDescription: 'File Conversion is an Android application developed using Java and Android Studio for efficient document and file management. The application supports conversion between JPG, PNG, PDF, and DOC formats, along with advanced PDF operations.',
-    image: '',
+    image: fileConverterCover,
     technologies: ['Android Development', 'Android Studio', 'Java', 'PDFBox', 'Apache POI', 'XML', 'SQLite'],
     github: 'https://github.com/iharshcr7/File-Conversion-app-using-Android-.git',
     live: '',
@@ -246,7 +283,7 @@ export const projects: Project[] = [
     title: 'Hostel Management System',
     description: 'Java-based desktop application for streamlined hostel administration and student accommodation management.',
     longDescription: 'Hostel Management System is a Java-based desktop application developed using Java Swing and JDBC to streamline hostel administration and student accommodation management.',
-    image: '',
+    image: hostelCover,
     technologies: ['Java', 'JDBC', 'Java Swing', 'MySQL', 'Desktop Application', 'OOP', 'GUI Development'],
     github: 'https://github.com/iharshcr7/HMS-Hostel-Management-System.git',
     live: '',
